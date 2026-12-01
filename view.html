@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Desktop, mobile and dark · Email samples</title>
+<meta name="color-scheme" content="light dark">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  .wrap { max-width: 1800px; }
+  .views { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; margin-top: 24px; }
+  figure { margin: 0; }
+  figcaption { font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+  iframe { display: block; height: 2600px; border: 0; border-radius: 8px; background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.15); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="./">← All samples</a>
+  <h2 id="title">Email preview</h2>
+  <p style="color:var(--muted)">Browser rendering at desktop and mobile width. The dark view uses the email's own dark-mode styles, as Apple Mail and other clients that support them would.</p>
+  <div class="views" id="views"></div>
+</div>
+<script>
+  var names = { "01-monthly-newsletter": "Sample 1 · Monthly newsletter", "02-event-launch": "Sample 2 · Event launch" };
+  var e = new URLSearchParams(location.search).get("e");
+  if (!names[e]) e = "01-monthly-newsletter";
+  document.getElementById("title").textContent = names[e];
+  var views = [["Desktop, light", 680, "light"], ["Mobile, light", 375, "light"], ["Desktop, dark", 680, "dark"]];
+  var box = document.getElementById("views");
+  views.forEach(function (v) {
+    var f = document.createElement("figure");
+    var c = document.createElement("figcaption");
+    c.textContent = v[0];
+    var i = document.createElement("iframe");
+    i.src = "samples/" + e + ".html";
+    i.title = names[e] + ": " + v[0];
+    i.style.width = v[1] + "px";
+    i.style.colorScheme = v[2];
+    i.onload = function () { try { i.style.height = i.contentDocument.documentElement.scrollHeight + "px"; } catch (err) {} };
+    f.appendChild(c); f.appendChild(i); box.appendChild(f);
+  });
+</script>
+</body>
+</html>
