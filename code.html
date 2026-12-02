@@ -48,7 +48,7 @@
   var about = {
     "{{ first_name|default:'there' }}": "First name, or “there” when it's missing (the preview shows “Alex”)",
     "{% web_view_link %}": "The “View in browser” link",
-    "{% unsubscribe_link %}": "The unsubscribe link (Klaviyo won't import a template without one)",
+    "{% unsubscribe_link %}": "The unsubscribe link (Klaviyo checks for one when you import a template)",
     "{% manage_preferences_link %}": "The email preferences link",
     "{{ organization.name }}": "The sender's name from the Klaviyo account, for the footer",
     "{{ organization.full_address }}": "The sender's postal address, which commercial email must include"

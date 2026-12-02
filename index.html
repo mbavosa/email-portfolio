@@ -36,7 +36,7 @@
       <div class="body">
         <p class="eyebrow">Dynamic content · Klaviyo + Shopify</p>
         <h2>An abandoned-cart email that lists each shopper's own cart</h2>
-        <p>From my five-template Klaviyo pack for Shopify stores. The cart block repeats for each item in the shopper's Checkout Started event (photo, name, variant, quantity and price), and the button goes to their own checkout. I tested it against a real checkout from a Shopify development store and fixed the two problems it showed: Klaviyo printed quantities as "2.0", and Shopify sends "Default Title" as the variant for products without one.</p>
+        <p>From my five-template Klaviyo pack for Shopify stores. The cart block repeats for each item in the shopper's Checkout Started event (photo, name, variant, quantity and price), and the button goes to their own checkout. I ran a checkout in a Shopify development store, previewed the email with that event in Klaviyo, and fixed the two problems it showed: Klaviyo printed quantities as "2.0", and Shopify sends "Default Title" as the variant for products without one.</p>
         <div class="cols code-shot">
           <pre tabindex="0" role="region" aria-label="Klaviyo cart loop code"><code>{% for item in event.extra.line_items %}
   {{ item.product.title }}
@@ -49,10 +49,10 @@
   Qty {{ item.quantity|floatformat:0 }}
   {% currency_format item.line_price|floatformat:2 %}
 {% endfor %}
-&lt;a href="{{ event.extra.checkout_url }}"&gt;Return to checkout&lt;/a&gt;</code></pre>
+&lt;a href="{{ event.extra.checkout_url }}"&gt;Return to your cart&lt;/a&gt;</code></pre>
           <figure>
             <a href="img/cart-email.jpg"><img class="shot" src="img/cart-email.jpg" width="720" height="963" alt="The abandoned-cart email: 'Still thinking it over?', two cart rows (Linen Shirt Dress, Oatmeal, Size M, Qty 1, $128; Woven Market Tote, Natural, Qty 1, $72), a $200 subtotal and a Return to your cart button"></a>
-            <figcaption>The cart email with sample products for Linden &amp; Loom, a fictional boutique.</figcaption>
+            <figcaption>The cart email with sample products for Linden &amp; Loom, a fictional boutique. The subtotal line is in this preview only; the Klaviyo version lists each item and links to checkout.</figcaption>
           </figure>
         </div>
       </div>
