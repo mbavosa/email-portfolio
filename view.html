@@ -23,7 +23,7 @@
 <style>
   .wrap { max-width: 1800px; }
   .views { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; margin-top: 24px; }
-  figure { margin: 0; }
+  figure { margin: 0; max-width: 100%; overflow-x: auto; }
   figcaption { font-size: 13px; color: var(--muted); margin-bottom: 6px; }
   iframe { display: block; height: 1600px; border: 0; border-radius: 8px; background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.15); }
 </style>
@@ -69,6 +69,10 @@
     i.onload = function () { fit(i); };
     f.appendChild(c); f.appendChild(i); box.appendChild(f);
   });
+  // On a phone the 680px frames scroll sideways inside their figure; make those figures reachable by keyboard.
+  function tabbable() { Array.prototype.forEach.call(box.children, function (f) { f.tabIndex = f.scrollWidth > f.clientWidth ? 0 : -1; }); }
+  window.addEventListener("resize", tabbable);
+  tabbable();
 </script>
 </body>
 </html>

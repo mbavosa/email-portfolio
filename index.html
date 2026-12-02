@@ -38,7 +38,7 @@
         <h2>An abandoned-cart email that lists each shopper's own cart</h2>
         <p>From my five-template Klaviyo pack for Shopify stores. The cart block repeats for each item in the shopper's Checkout Started event (photo, name, variant, quantity and price), and the button goes to their own checkout. I tested it against a real checkout from a Shopify development store and fixed the two problems it showed: Klaviyo printed quantities as "2.0", and Shopify sends "Default Title" as the variant for products without one.</p>
         <div class="cols code-shot">
-          <pre><code>{% for item in event.extra.line_items %}
+          <pre tabindex="0" role="region" aria-label="Klaviyo cart loop code"><code>{% for item in event.extra.line_items %}
   {{ item.product.title }}
   {{ item.product.images.0.src }}
   {% if item.variant_title
