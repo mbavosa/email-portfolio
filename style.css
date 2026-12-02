@@ -44,9 +44,17 @@ a { color: var(--accent); }
 .wide { grid-column: 1 / -1; }
 pre { background: var(--code); border-radius: 8px; padding: 16px; overflow-x: auto; font-size: 13px; line-height: 1.5; margin: 0 0 16px; }
 code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
-.shot { display: block; max-width: 100%; border: 1px solid var(--line); border-radius: 8px; margin: 0 0 16px; }
+.shot { display: block; max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; margin: 0 0 16px; }
+figure { margin: 0; }
+figcaption { font-size: 14px; color: var(--muted); margin-top: -8px; }
+.card h2 { font-size: 20px; }
+.hire { font-weight: 600; margin: 0 0 16px; }
+h2.section { margin-top: 56px; }
+.section-note { color: var(--muted); margin: 0; }
+.section-note + .grid { margin-top: 24px; }
 .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-@media (max-width: 720px) { .cols { grid-template-columns: 1fr; } h1 { font-size: 32px; } }
+.cols.code-shot { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); align-items: start; }
+@media (max-width: 720px) { .cols, .cols.code-shot { grid-template-columns: 1fr; } h1 { font-size: 32px; } }
 .box { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 22px; }
 .box.before p { color: var(--muted); }
 ol.changes li { margin-bottom: 10px; }

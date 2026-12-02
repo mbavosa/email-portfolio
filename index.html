@@ -3,63 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Matthew Bavosa · Email samples</title>
-<meta name="description" content="HTML email and Klaviyo samples by Matthew Bavosa.">
+<title>Matthew Bavosa · HTML email for Klaviyo &amp; Shopify</title>
+<meta name="description" content="Klaviyo email templates and flows for Shopify stores, by Matthew Bavosa.">
 <meta name="color-scheme" content="light dark">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="wrap">
-  <p class="eyebrow">Email samples</p>
+<main class="wrap">
+  <p class="eyebrow">HTML email developer · Klaviyo &amp; Shopify</p>
   <h1>Matthew Bavosa</h1>
-  <p class="lede"><strong>HTML email developer working in Klaviyo.</strong> The two emails below are spec work for Haverlee House, a fictional inn in the Blue Ridge. I drafted the copy with AI, then edited it by hand. The code is built on my own email template system: table-based hybrid layouts, Outlook fallbacks (VML buttons, ghost tables), dark mode, and live text throughout, with no headlines or buttons baked into images.</p>
+  <p class="lede"><strong>I build Klaviyo emails for Shopify stores.</strong> Campaign templates, welcome and abandoned-cart flows, and cart blocks that show each shopper's own items. Every headline and button is text, not an image, with dark-mode styles and Outlook fallbacks built into the code. I've done front-end work for 9 years, much of it production HTML email.</p>
+  <p class="hire">Available for freelance email builds and fixes: <a href="mailto:matthew.bavosa@gmail.com">Email me</a> · <a href="https://www.upwork.com/freelancers/~01d034b50f26cabea2">Upwork profile</a></p>
 
   <div class="grid">
-    <article class="card">
-      <a href="samples/01-monthly-newsletter.html"><img class="thumb" src="img/thumb-01-monthly-newsletter.jpg" alt="Top of the Haverlee House February newsletter: logo, 'The quiet month' and a snowy inn photo"></a>
-      <div class="body">
-        <p class="eyebrow">Sample 1 · Monthly newsletter</p>
-        <h3>The quiet month</h3>
-        <ul>
-          <li>A short, specific intro instead of a brochure opener</li>
-          <li>Midweek offer with a code box and real terms</li>
-          <li>Two story cards and a note from the innkeeper</li>
-        </ul>
-        <p class="links"><a href="samples/01-monthly-newsletter.html">Open the email</a><a href="view.html?e=01-monthly-newsletter">Desktop, mobile &amp; dark</a></p>
-      </div>
-    </article>
-
-    <article class="card">
-      <a href="samples/02-event-launch.html"><img class="thumb" src="img/thumb-02-event-launch.jpg" alt="Top of the Haverlee House Porch Suppers email: a dark live-text banner above a photo of a set outdoor table"></a>
-      <div class="body">
-        <p class="eyebrow">Sample 2 · Event launch</p>
-        <h3>Porch Suppers are back</h3>
-        <ul>
-          <li>Live-text banner that still reads with images off</li>
-          <li>The three facts people ask about, side by side</li>
-          <li>A stay package upsell and one repeated call to action</li>
-        </ul>
-        <p class="links"><a href="samples/02-event-launch.html">Open the email</a><a href="view.html?e=02-event-launch">Desktop, mobile &amp; dark</a></p>
-      </div>
-    </article>
-
-    <article class="card wide">
-      <div class="body">
-        <p class="eyebrow">Editing</p>
-        <h3>From AI first draft to sent copy</h3>
-        <p>The intro and offer from Sample 1, before and after my edit, with what I cut and why.</p>
-        <p class="links"><a href="editing-example.html">See the editing example</a></p>
-      </div>
-    </article>
-
     <article class="card wide">
       <div class="body">
         <p class="eyebrow">Dynamic content · Klaviyo + Shopify</p>
-        <h3>Abandoned cart that loops through the real cart</h3>
-        <p>From my 5-template Klaviyo pack for Shopify stores. The cart block repeats once per item in the shopper's Checkout Started event, showing each product's photo, name, variant, quantity and price, and the button goes to their own checkout. I tested it against a real event from a Shopify development store and fixed what that showed: Klaviyo printed quantities as "2.0", and Shopify sends "Default Title" as the variant for products that have none.</p>
-        <div class="cols" style="grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);">
+        <h2>An abandoned-cart email that lists each shopper's own cart</h2>
+        <p>From my five-template Klaviyo pack for Shopify stores. The cart block repeats for each item in the shopper's Checkout Started event (photo, name, variant, quantity and price), and the button goes to their own checkout. I tested it against a real checkout from a Shopify development store and fixed the two problems it showed: Klaviyo printed quantities as "2.0", and Shopify sends "Default Title" as the variant for products without one.</p>
+        <div class="cols code-shot">
           <pre><code>{% for item in event.extra.line_items %}
   {{ item.product.title }}
   {{ item.product.images.0.src }}
@@ -72,16 +36,70 @@
   {% currency_format item.line_price|floatformat:2 %}
 {% endfor %}
 &lt;a href="{{ event.extra.checkout_url }}"&gt;Return to checkout&lt;/a&gt;</code></pre>
-          <img class="shot" src="img/klaviyo-preview-event.png" alt="Klaviyo's Preview Email dialog with a Checkout Started event selected">
+          <figure>
+            <a href="img/cart-email.jpg"><img class="shot" src="img/cart-email.jpg" width="720" height="963" alt="The abandoned-cart email: 'Still thinking it over?', two cart rows (Linen Shirt Dress, Oatmeal, Size M, Qty 1, $128; Woven Market Tote, Natural, Qty 1, $72), a $200 subtotal and a Return to your cart button"></a>
+            <figcaption>The cart email with sample products for Linden &amp; Loom, a fictional boutique.</figcaption>
+          </figure>
         </div>
-        <p class="links"><a href="https://www.etsy.com/listing/4621094611/klaviyo-email-templates-for-shopify">See the template pack</a></p>
+      </div>
+    </article>
+
+    <article class="card wide">
+      <div class="body">
+        <p class="eyebrow">Klaviyo templates · Shopify boutique</p>
+        <h2>Welcome, abandoned cart and newsletter</h2>
+        <p>Three of the five templates in the pack, shown with the Linden &amp; Loom demo brand and stock photos. They import into Klaviyo as plain HTML and use Klaviyo's own tags for the first name, the web view and the unsubscribe link.</p>
+        <a href="img/boutique-set.jpg"><img class="shot" src="img/boutique-set.jpg" width="1400" height="1096" alt="Three Linden &amp; Loom emails side by side: a welcome email with a 10% off code, the abandoned-cart email with two products and a subtotal, and a newsletter with a styling guide and two studio stories"></a>
+      </div>
+    </article>
+  </div>
+
+  <h2 class="section">Spec work: Haverlee House</h2>
+  <p class="section-note">Two emails for a fictional inn in the Blue Ridge.</p>
+
+  <div class="grid">
+    <article class="card">
+      <a href="samples/01-monthly-newsletter.html"><img class="thumb" src="img/thumb-01-monthly-newsletter.jpg" alt="Top of the Haverlee House February newsletter: logo, 'The quiet month' and a snowy inn photo"></a>
+      <div class="body">
+        <p class="eyebrow">Sample 1 · Monthly newsletter</p>
+        <h2>The quiet month</h2>
+        <ul>
+          <li>A short, specific intro instead of a brochure opener</li>
+          <li>Midweek offer with a code box and clear terms</li>
+          <li>Two story cards and a note from the innkeeper</li>
+        </ul>
+        <p class="links"><a href="samples/01-monthly-newsletter.html">Open the email</a><a href="view.html?e=01-monthly-newsletter">Desktop, mobile &amp; dark</a></p>
+      </div>
+    </article>
+
+    <article class="card">
+      <a href="samples/02-event-launch.html"><img class="thumb" src="img/thumb-02-event-launch.jpg" alt="Top of the Haverlee House Porch Suppers email: 'Porch Suppers are back' on a dark banner above an outdoor dinner table"></a>
+      <div class="body">
+        <p class="eyebrow">Sample 2 · Event launch</p>
+        <h2>Porch Suppers are back</h2>
+        <ul>
+          <li>Live-text banner that still reads with images off</li>
+          <li>When, how much, and what happens if it rains</li>
+          <li>A stay package upsell and one repeated call to action</li>
+        </ul>
+        <p class="links"><a href="samples/02-event-launch.html">Open the email</a><a href="view.html?e=02-event-launch">Desktop, mobile &amp; dark</a></p>
+      </div>
+    </article>
+
+    <article class="card wide">
+      <div class="body">
+        <p class="eyebrow">Editing</p>
+        <h2>From AI first draft to final copy</h2>
+        <p>I draft copy with AI, then edit it myself. Here's the intro and offer from Sample 1: a typical AI first draft, my final version, and what I cut and why.</p>
+        <p class="links"><a href="editing-example.html">See the editing example</a></p>
       </div>
     </article>
   </div>
 
   <footer>
-    Haverlee House, its staff and its offers are fictional. Photos from Unsplash: Tracy Adams, Brooke Lark, Christian Dübendorfer, Bruno Ngarukiye and Clay Banks (<a href="CREDITS.md">credits</a>).
+    <p class="hire">Available for freelance email builds and fixes: <a href="mailto:matthew.bavosa@gmail.com">Email me</a> · <a href="https://www.upwork.com/freelancers/~01d034b50f26cabea2">Upwork profile</a></p>
+    <p>Copy and code are drafted with AI tools and edited by me. Haverlee House and Linden &amp; Loom, their staff and their offers are fictional. Photos from Unsplash (<a href="CREDITS.md">credits</a>).</p>
   </footer>
-</div>
+</main>
 </body>
 </html>
