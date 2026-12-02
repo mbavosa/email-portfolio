@@ -5,6 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Desktop, mobile and dark · Email samples</title>
 <meta name="color-scheme" content="light dark">
+<meta name="description" content="HTML email samples by Matthew Bavosa at desktop and mobile widths, in light and dark mode.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Matthew Bavosa · Email samples">
+<meta property="og:title" content="Email samples at desktop, mobile and dark · Matthew Bavosa">
+<meta property="og:description" content="HTML email samples by Matthew Bavosa at desktop and mobile widths, in light and dark mode.">
+<meta property="og:image" content="https://mbavosa.github.io/email-portfolio/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Matthew Bavosa, HTML email developer: I build Klaviyo emails for Shopify stores. Previews of an event email and an abandoned-cart email.">
+<meta name="twitter:card" content="summary_large_image">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <style>
@@ -12,7 +25,7 @@
   .views { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; margin-top: 24px; }
   figure { margin: 0; }
   figcaption { font-size: 13px; color: var(--muted); margin-bottom: 6px; }
-  iframe { display: block; height: 2600px; border: 0; border-radius: 8px; background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.15); }
+  iframe { display: block; height: 1600px; border: 0; border-radius: 8px; background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.15); }
 </style>
 </head>
 <body>
@@ -28,6 +41,18 @@
   var e = new URLSearchParams(location.search).get("e");
   if (!names[e]) e = "01-monthly-newsletter";
   document.getElementById("title").textContent = names[e];
+  // Size each frame to its email: hide the inner scrollbar (it took 15px off the render width),
+  // measure the body's real height rounded up, and measure again when fonts and images arrive.
+  function fit(i) {
+    var d;
+    try { d = i.contentDocument; } catch (err) { return; }
+    if (!d || !d.body) return;
+    d.documentElement.style.overflow = "hidden";
+    var measure = function () { i.style.height = Math.ceil(d.body.getBoundingClientRect().height) + "px"; };
+    measure();
+    if (d.fonts && d.fonts.ready) d.fonts.ready.then(measure);
+    Array.prototype.forEach.call(d.images, function (img) { if (!img.complete) img.addEventListener("load", measure); });
+  }
   var views = [["Desktop, light", 680, "light"], ["Mobile, light", 375, "light"], ["Desktop, dark", 680, "dark"]];
   var box = document.getElementById("views");
   views.forEach(function (v) {
@@ -39,7 +64,8 @@
     i.title = names[e] + ": " + v[0];
     i.style.width = v[1] + "px";
     i.style.colorScheme = v[2];
-    i.onload = function () { try { i.style.height = i.contentDocument.documentElement.scrollHeight + "px"; } catch (err) {} };
+    i.setAttribute("scrolling", "no");
+    i.onload = function () { fit(i); };
     f.appendChild(c); f.appendChild(i); box.appendChild(f);
   });
 </script>
