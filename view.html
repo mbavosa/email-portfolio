@@ -29,19 +29,24 @@
 </style>
 </head>
 <body>
-<main class="wrap">
+<div class="wrap">
+<main>
   <a class="back" href="./">← All samples</a>
   <h1 id="title" style="font-size:32px">Email preview</h1>
-  <p style="color:var(--muted)">Your browser's rendering at desktop and mobile widths. The dark view applies the email's own dark-mode styles. Checked in Chrome; the Outlook fallbacks are in the code. Sample values stand in for the Klaviyo tags (first name, footer links): <a id="code" href="code.html">see the Klaviyo code</a>.</p>
+  <p style="color:var(--muted)">Your browser's rendering at desktop and mobile widths. The dark view applies the email's own dark-mode styles. Checked in Chrome; the Outlook fallbacks are in the code. <span id="note">“Alex” and the footer links are sample values</span>: <a id="code" href="code.html">see the Klaviyo code</a>.</p>
   <div class="views" id="views"></div>
-  <footer><p class="hire">Available for freelance email builds and fixes: <a href="mailto:matthew.bavosa@gmail.com">Email me</a> · <a href="https://www.upwork.com/freelancers/~01d034b50f26cabea2">Upwork profile</a></p></footer>
 </main>
+  <footer><p class="hire">Available for freelance email builds and fixes: <a href="mailto:matthew.bavosa@gmail.com">Email me</a> · <a href="https://www.upwork.com/freelancers/~01d034b50f26cabea2">Upwork profile</a></p></footer>
+</div>
 <script>
   var names = { "01-monthly-newsletter": "Sample 1 · Monthly newsletter", "02-event-launch": "Sample 2 · Event launch" };
   var e = new URLSearchParams(location.search).get("e");
   if (!names[e]) e = "01-monthly-newsletter";
   document.getElementById("title").textContent = names[e];
   document.getElementById("code").href = "code.html?e=" + e;
+  // Sample 2 has no first name, so only Sample 1 mentions "Alex"
+  var notes = { "01-monthly-newsletter": "“Alex” and the footer links are sample values", "02-event-launch": "The footer links are sample values" };
+  document.getElementById("note").textContent = notes[e];
   // Size each frame to its email: hide the inner scrollbar (it took 15px off the render width),
   // measure the body's real height rounded up, and measure again when fonts and images arrive.
   function fit(i) {
