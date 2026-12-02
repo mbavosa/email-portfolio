@@ -40,8 +40,14 @@ a { color: var(--accent); }
 .card img.thumb { display: block; width: 100%; height: 320px; object-fit: cover; object-position: top; border-bottom: 1px solid var(--line); }
 .card .body { padding: 20px 22px 22px; display: flex; flex-direction: column; flex: 1; }
 .card ul { margin: 4px 0 18px; padding-left: 18px; color: var(--muted); font-size: 15px; }
-.card .links { margin-top: auto; display: flex; gap: 16px; flex-wrap: wrap; font-weight: 600; font-size: 15px; }
+.links { display: flex; gap: 16px; flex-wrap: wrap; font-weight: 600; font-size: 15px; }
+.card .links { margin-top: auto; }
 .wide { grid-column: 1 / -1; }
+/* The card clips its corners (overflow: hidden), so draw the thumbnail's focus ring inside it */
+.card > a:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+.card > a:focus-visible img.thumb { opacity: .92; }
+ol.steps { margin: 16px 0 16px; padding-left: 22px; max-width: 760px; }
+ol.steps li { margin-bottom: 10px; }
 pre { background: var(--code); border-radius: 8px; padding: 16px; overflow-x: auto; font-size: 13px; line-height: 1.5; margin: 0 0 16px; }
 code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 .shot { display: block; max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; margin: 0 0 16px; }
@@ -60,3 +66,4 @@ h2.section { margin-top: 56px; }
 ol.changes li { margin-bottom: 10px; }
 footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
 .back { display: inline-block; margin-bottom: 24px; font-weight: 600; }
+.code-line { font-size: 14px; color: var(--muted); }

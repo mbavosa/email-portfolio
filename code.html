@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Klaviyo code · Email samples</title>
+<meta name="description" content="The HTML email samples by Matthew Bavosa with their Klaviyo tags in place.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Matthew Bavosa · Email samples">
+<meta property="og:title" content="Klaviyo code for the email samples · Matthew Bavosa">
+<meta property="og:description" content="The HTML email samples by Matthew Bavosa with their Klaviyo tags in place.">
+<meta property="og:image" content="https://mbavosa.github.io/email-portfolio/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Matthew Bavosa, HTML email developer: I build Klaviyo emails for Shopify stores. Previews of an event email and an abandoned-cart email.">
+<meta name="twitter:card" content="summary_large_image">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  .tags { margin: 24px 0; padding: 0; list-style: none; }
+  .tags li { margin: 0 0 10px; }
+  .tags code { background: var(--code); border-radius: 4px; padding: 2px 6px; font-size: 14px; }
+  .tags a { font-size: 14px; margin-left: 6px; }
+  .src { counter-reset: line; max-height: 70vh; overflow: auto; white-space: pre; font-size: 12px; }
+  .src .l { display: block; scroll-margin-top: 40px; }
+  .src .l::before { counter-increment: line; content: counter(line); display: inline-block; width: 3.5em; margin-right: 12px; text-align: right; color: var(--muted); user-select: none; }
+  .src .l:target { background: color-mix(in srgb, var(--accent) 18%, transparent); }
+  .src mark { background: color-mix(in srgb, var(--accent) 28%, transparent); color: inherit; border-radius: 3px; padding: 0 2px; font-weight: 700; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <a class="back" href="./">← All samples</a>
+  <p class="eyebrow" id="eyebrow">Klaviyo code</p>
+  <h1 id="title" style="font-size:32px">Klaviyo code</h1>
+  <p class="lede">The same email with Klaviyo's tags where the preview shows sample values. Klaviyo fills them in for each person when it sends.</p>
+  <ul class="tags" id="tags"></ul>
+  <p class="links" id="links"></p>
+  <pre class="src"><code id="src">Loading…</code></pre>
+  <footer><p class="hire">Available for freelance email builds and fixes: <a href="mailto:matthew.bavosa@gmail.com">Email me</a> · <a href="https://www.upwork.com/freelancers/~01d034b50f26cabea2">Upwork profile</a></p></footer>
+</main>
+<script>
+  var names = { "01-monthly-newsletter": "Sample 1 · Monthly newsletter", "02-event-launch": "Sample 2 · Event launch" };
+  var about = {
+    "{{ first_name|default:'there' }}": "First name, or “there” when it's missing (the preview shows “Alex”)",
+    "{% web_view_link %}": "The “View in browser” link",
+    "{% unsubscribe_link %}": "The unsubscribe link (Klaviyo won't import a template without one)",
+    "{% manage_preferences_link %}": "The email preferences link",
+    "{{ organization.name }}": "The sender's name from the Klaviyo account, for the footer",
+    "{{ organization.full_address }}": "The sender's postal address, which commercial email must include"
+  };
+  var e = new URLSearchParams(location.search).get("e");
+  if (!names[e]) e = "01-monthly-newsletter";
+  var file = "samples/klaviyo/" + e + ".html";
+  document.title = "Klaviyo code · " + names[e];
+  document.getElementById("eyebrow").textContent = names[e];
+  document.getElementById("title").textContent = "Klaviyo code";
+  document.getElementById("links").innerHTML =
+    '<a href="samples/' + e + '.html">Open the preview</a><a href="view.html?e=' + e + '">Desktop, mobile &amp; dark</a><a href="' + file + '" download>Download the HTML</a>';
+
+  var esc = function (s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); };
+  fetch(file).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); }).then(function (text) {
+    var tagRe = /\{\{[\s\S]*?\}\}|\{%[\s\S]*?%\}/g, firstLine = {};
+    var lines = text.replace(/^\s*\n/, "").replace(/\n$/, "").split("\n");
+    var html = lines.map(function (line, i) {
+      var out = "", last = 0, m;
+      tagRe.lastIndex = 0;
+      while ((m = tagRe.exec(line))) {
+        if (!(m[0] in firstLine)) firstLine[m[0]] = i + 1;
+        out += esc(line.slice(last, m.index)) + "<mark>" + esc(m[0]) + "</mark>";
+        last = m.index + m[0].length;
+      }
+      return '<span class="l" id="L' + (i + 1) + '">' + out + esc(line.slice(last)) + "</span>";
+    }).join("");
+    document.getElementById("src").innerHTML = html;
+    document.getElementById("tags").innerHTML = Object.keys(firstLine).map(function (t) {
+      return "<li><code>" + esc(t) + "</code> " + esc(about[t] || "") + ' <a href="#L' + firstLine[t] + '">line ' + firstLine[t] + "</a></li>";
+    }).join("");
+    if (location.hash) { var el = document.getElementById(location.hash.slice(1)); if (el) el.scrollIntoView(); }
+  }).catch(function () {
+    document.getElementById("src").textContent = "The code didn't load. Download the HTML with the link above.";
+  });
+</script>
+</body>
+</html>

@@ -32,7 +32,7 @@
 <main class="wrap">
   <a class="back" href="./">← All samples</a>
   <h1 id="title" style="font-size:32px">Email preview</h1>
-  <p style="color:var(--muted)">Your browser's rendering at desktop and mobile widths. The dark view applies the email's own dark-mode styles. Checked in Chrome; the Outlook fallbacks are in the code.</p>
+  <p style="color:var(--muted)">Your browser's rendering at desktop and mobile widths. The dark view applies the email's own dark-mode styles. Checked in Chrome; the Outlook fallbacks are in the code. “Alex” and the footer links are sample values: <a id="code" href="code.html">see the Klaviyo code</a>.</p>
   <div class="views" id="views"></div>
   <footer><p class="hire">Available for freelance email builds and fixes: <a href="mailto:matthew.bavosa@gmail.com">Email me</a> · <a href="https://www.upwork.com/freelancers/~01d034b50f26cabea2">Upwork profile</a></p></footer>
 </main>
@@ -41,6 +41,7 @@
   var e = new URLSearchParams(location.search).get("e");
   if (!names[e]) e = "01-monthly-newsletter";
   document.getElementById("title").textContent = names[e];
+  document.getElementById("code").href = "code.html?e=" + e;
   // Size each frame to its email: hide the inner scrollbar (it took 15px off the render width),
   // measure the body's real height rounded up, and measure again when fonts and images arrive.
   function fit(i) {
