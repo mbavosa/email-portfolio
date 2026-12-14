@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Klaviyo email fixes and builds for agencies · Matthew Bavosa</title>
+<meta name="description" content="Fixed-price, white-label HTML email work for Klaviyo agencies: template fixes, designs coded into Klaviyo templates, and dynamic cart blocks.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="canonical" href="https://mbavosa.github.io/email-portfolio/agencies.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Matthew Bavosa · Email samples">
+<meta property="og:title" content="Klaviyo email fixes and builds for agencies">
+<meta property="og:description" content="Fixed prices, white-label, and your first template is a trial: if it doesn't pass your QA, you don't pay.">
+<meta property="og:url" content="https://mbavosa.github.io/email-portfolio/agencies.html">
+<meta property="og:image" content="https://mbavosa.github.io/email-portfolio/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Matthew Bavosa, HTML email developer: I build Klaviyo emails for Shopify stores. Previews of an event email and an abandoned-cart email.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<main>
+  <a class="back" href="./">← All samples</a>
+  <p class="eyebrow">For Klaviyo agencies · Fixed prices · White-label</p>
+  <h1>Email fixes and builds for agencies</h1>
+  <p class="lede"><strong>When a template falls apart on phones or in dark mode, or a design needs coding before a launch, send it to me.</strong> I'm a US-based HTML email developer (9 years of front-end work, much of it production email), working Eastern time. You get a fixed price before I start, and your client never hears from me.</p>
+  <p class="hire"><a href="mailto:matthew.bavosa@gmail.com?subject=Agency%20email%20work">Email me a template</a> · Your first job is a trial: if it doesn't pass your QA, you don't pay.</p>
+
+  <div class="grid offers">
+    <article class="card">
+      <div class="body">
+        <p class="eyebrow">Fix</p>
+        <h2>Template rescue</h2>
+        <p class="price">$150 <span>per template</span></p>
+        <ul>
+          <li>You send the HTML or Klaviyo template, and a screenshot of what's wrong if you have one.</li>
+          <li>I fix what's broken: dark-mode color flips, layouts that fall apart at phone width, buttons and columns with no Outlook fallback, and Klaviyo tags with no default.</li>
+          <li>You get the fixed HTML, before-and-after screenshots and a short list of what changed.</li>
+        </ul>
+        <p class="turnaround">Next business day</p>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="body">
+        <p class="eyebrow">Build</p>
+        <h2>Design to Klaviyo template</h2>
+        <p class="price">$350 <span>per template</span></p>
+        <ul>
+          <li>From a Figma file or flat design to HTML that imports into Klaviyo.</li>
+          <li>Live text and real buttons, dark-mode styles, Outlook fallbacks, and Klaviyo tags with a default for missing data (first name, web view, unsubscribe).</li>
+          <li>Built from reusable sections, so the brand's next email costs less.</li>
+        </ul>
+        <p class="turnaround">2 business days</p>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="body">
+        <p class="eyebrow">Dynamic</p>
+        <h2>Cart and browse blocks</h2>
+        <p class="price">$250 <span>per block</span></p>
+        <ul>
+          <li>An abandoned-cart or browse-abandonment block that lists each shopper's own items from the Shopify event: photo, name, variant, quantity and price.</li>
+          <li>The button goes to the shopper's own checkout.</li>
+          <li>Checked in Klaviyo's preview against a real event, either in your client's account or in my Shopify test store.</li>
+        </ul>
+        <p class="turnaround">Next business day</p>
+      </div>
+    </article>
+  </div>
+  <p class="section-note">Prices cover a typical campaign or flow email. If yours is unusually long or complex, I'll quote before I start, and the quote is what you pay. One round of changes is included.</p>
+
+  <h2 class="section">How it works with an agency</h2>
+  <ol class="steps">
+    <li><strong>You send the job.</strong> HTML files, a Figma link, or a limited user role in your client's Klaviyo account. I'm happy to sign your NDA.</li>
+    <li><strong>I confirm the price and the date</strong> before I start. No hourly meter.</li>
+    <li><strong>I check it before you see it:</strong> a test send to Gmail, phone width, dark mode and images off. Links, Klaviyo tag fallbacks and dynamic blocks get checked in Klaviyo's preview with real data.</li>
+    <li><strong>You review it and send it on</strong> under your own name. I don't contact your clients.</li>
+    <li><strong>I invoice when you've approved the work.</strong></li>
+  </ol>
+
+  <h2 class="section">What testing with real data catches</h2>
+  <p class="section-note">I asked Claude for an abandoned-cart email for a Shopify clothing boutique. The draft was good: dark-mode styles, Outlook buttons, even the fix for Klaviyo printing quantities as "2.0". But it prints the variant like this:</p>
+  <div class="cols proof">
+    <div>
+      <p class="eyebrow">AI draft</p>
+      <pre tabindex="0" role="region" aria-label="Variant line from the AI draft"><code>{% if item.variant_title %}
+  Size: {{ item.variant_title }}
+{% endif %}</code></pre>
+    </div>
+    <div>
+      <p class="eyebrow">After a test with a real checkout</p>
+      <pre tabindex="0" role="region" aria-label="Variant line after testing"><code>{% if item.variant_title
+      and item.variant_title != item.product.title
+      and item.variant_title != 'Default Title' %}
+  {{ item.variant_title }}
+{% endif %}</code></pre>
+    </div>
+  </div>
+  <p class="section-note">When a product has no variants, Shopify sends the variant as "Default Title". I found that by running a checkout in a Shopify development store and previewing the email with that event in Klaviyo. With the draft as written, every simple product in a shopper's cart would say "Size: Default Title". Reading the code doesn't catch that. Testing against a real event does.</p>
+
+  <h2 class="section">Examples</h2>
+  <p class="section-note">The <a href="./">samples page</a> has an abandoned-cart email that lists each shopper's own items, and two full emails you can open at desktop and phone width and in dark mode, with their Klaviyo code.</p>
+
+</main>
+  <footer>
+    <p class="hire"><a href="mailto:matthew.bavosa@gmail.com?subject=Agency%20email%20work">Email me</a> · <a href="https://www.upwork.com/freelancers/~01d034b50f26cabea2">Upwork profile</a></p>
+    <p>Copy and code are drafted with AI tools and edited by me.</p>
+  </footer>
+</div>
+</body>
+</html>

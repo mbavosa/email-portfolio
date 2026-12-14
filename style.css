@@ -67,3 +67,12 @@ ol.changes li { margin-bottom: 10px; }
 footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
 .back { display: inline-block; margin-bottom: 24px; font-weight: 600; }
 .code-line { font-size: 14px; color: var(--muted); }
+/* Agency offers page */
+.grid.offers { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.offers .card ul { flex: 1; }
+.price { font-family: Fraunces, Georgia, "Times New Roman", serif; font-size: 30px; font-weight: 600; line-height: 1.1; margin: 4px 0 12px; }
+.price span { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 400; color: var(--muted); }
+.turnaround { font-size: 14px; font-weight: 600; color: var(--muted); margin: 0; }
+.offers + .section-note { margin-top: 16px; }
+.proof { margin: 16px 0 8px; }
+.proof pre { margin: 0; }
